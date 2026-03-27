@@ -19,7 +19,11 @@ import {
   Cpu as Hardware,
   FileSearch,
   Bot,
-  Binary
+  Binary,
+  Linkedin,
+  Twitter,
+  X,
+  CircleFadingPlus,
 } from 'lucide-react';
 
 
@@ -27,14 +31,15 @@ const MEMBERS = [
   {
     id: 1,
     nickname: 'K4lameety',
-    role: 'that simple',
+    role: 'that simple~',
     status: 'active',
     specializations: ['Web', 'Forensics'],
     joinedYear: '2025',
     avatarUrl: '/avatar/K4lameety.png',
     socials: [
       { icon: <Github size={16} />, url: 'https://github.com/K4lameety' },
-      { icon: <Globe size={16} />, url: 'https://k4lameety.github.io' }
+      { icon: <Globe size={16} />, url: 'https://k4lameety.github.io' },
+      { icon: <CircleFadingPlus size={16} />, url: 'https://www.instagram.com/rhkapota' },
     ]
   },
   {
@@ -45,18 +50,57 @@ const MEMBERS = [
     specializations: ['Crypto', 'Osint'],
     joinedYear: '2025',
     avatarUrl: '/avatar/Kaiser114.png',
-    socials: []
+    socials: [
+      { icon: <Github size={16} />, url: 'https://github.com/kaiser-114' },
+      { icon: <CircleFadingPlus size={16} />, url: 'https://www.instagram.com/vyudha_' },
+    ]
   },
   {
     id: 3,
     nickname: 'leosycthe',
-    role: '',
+    role: 'Waiting for ret2isekai payload',
     status: 'active',
-    specializations: [],
+    specializations: ['Reverse', 'Pwn'],
     joinedYear: '2023',
     avatarUrl: '/avatar/Leosycthe.png',
-    socials: []
+    socials: [
+      { icon: <Github size={16} />, url: 'https://github.com/leosycthe' },
+      { icon: <Globe size={16} />, url: 'https://leosycthe.github.io' },
+      { icon: <Linkedin size={16} />, url: 'https://www.linkedin.com/in/muhammad-rayhan-widayat' }
+    ]
   },
+  {
+  id: 4,
+  nickname: 'Baby Boy',
+  role: 'You are magic',
+  status: 'active',
+  specializations: ['Reverse', 'Web'],
+  joinedYear: '2025',
+  avatarUrl: '/avatar/BabyBoy.png',
+  socials: [
+    { icon: <Twitter size={16} />, url: 'https://x.com/wiraishero' }
+  ]
+},
+{
+  id: 5,
+  nickname: 'LrmIpsm',
+  role: 'Hanya Mahasiswa Biasa',
+  status: 'active',
+  specializations: ['Web'],
+  joinedYear: '2025',
+  avatarUrl: '/avatar/LrmIpsm.png',
+  socials: []
+},
+{
+  id: 6,
+  nickname: 'Daniel',
+  role: 'Securing the Digital Future',
+  status: 'active',
+  specializations: ['Web'],
+  joinedYear: '2025',
+  avatarUrl: '/avatar/avatar.png',
+  socials: []
+}
 ];
 
 
@@ -65,7 +109,7 @@ const SPECS_CONFIG: Record<string, { style: string; icon: React.ReactNode }> = {
   'Osint': { style: 'bg-orange-600 border-orange-400 text-white', icon: <Eye size={14} /> },
   'Pwn': { style: 'bg-red-600 border-red-400 text-white', icon: <Binary size={14} /> },
   'Crypto': { style: 'bg-purple-600 border-purple-400 text-white', icon: <Hash size={14} /> },
-  'Rev': { style: 'bg-emerald-600 border-emerald-400 text-white', icon: <Cpu size={14} /> },
+  'Reverse': { style: 'bg-emerald-600 border-emerald-400 text-white', icon: <Cpu size={14} /> },
   'Forensics': { style: 'bg-cyan-600 border-cyan-400 text-white', icon: <FileSearch size={14} /> },
   'Blockchain': { style: 'bg-amber-500 border-amber-300 text-black', icon: <LinkIcon size={14} /> },
   'Mobile': { style: 'bg-pink-600 border-pink-400 text-white', icon: <Smartphone size={14} /> },
