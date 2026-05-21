@@ -31,21 +31,20 @@ const MEMBERS = [
   {
     id: 1,
     nickname: 'K4lameety',
-    role: 'that simple~',
+    role: '',
     status: 'active',
     specializations: ['Web', 'Forensics'],
     joinedYear: '2025',
     avatarUrl: '/avatar/K4lameety.png',
     socials: [
       { icon: <Github size={16} />, url: 'https://github.com/K4lameety' },
-      { icon: <Globe size={16} />, url: 'https://k4lameety.github.io' },
-      { icon: <CircleFadingPlus size={16} />, url: 'https://www.instagram.com/rhkapota' },
+      { icon: <Globe size={16} />, url: 'https://k4lameety.github.io' }
     ]
   },
   {
     id: 2,
     nickname: 'Kaiser114',
-    role: 'money oriented',
+    role: 'Money oriented',
     status: 'active',
     specializations: ['Crypto', 'Osint'],
     joinedYear: '2025',
@@ -98,7 +97,40 @@ const MEMBERS = [
   status: 'active',
   specializations: ['Web'],
   joinedYear: '2025',
-  avatarUrl: '/avatar/avatar.png',
+  avatarUrl: '/avatar/Avatar.webp',
+  socials: [
+    { icon: <Github size={16} />, url: 'https://github.com/chakerox' },
+  ]
+},
+{
+  id: 7,
+  nickname: 'youhav3me',
+  role: '"Long story short, I Survived" -Taylor Swift',
+  status: 'active',
+  specializations: [],
+  joinedYear: '2025',
+  avatarUrl: '/avatar/Youhav3me.png',
+  socials: [
+    { icon: <Github size={16} />, url: 'https://github.com/chakerox' },
+  ]
+},
+{
+  id: 8,
+  nickname: 'z4phkiel',
+  role: ' Mari kita mulai permainan kita',
+  status: 'active',
+  specializations: ['Pwn'],
+  joinedYear: '2025',
+  avatarUrl: '/avatar/Z4phkiel.png',
+  socials: []
+},
+{ id: 9,
+  nickname: 'Neferpit0u',
+  role: 'Join CySec first, being skilled is optional',
+  status: 'active',
+  specializations: ['Web', 'Crypto'],
+  joinedYear: '2024',
+  avatarUrl: '/avatar/Neferpit0u.png',
   socials: []
 }
 ];
