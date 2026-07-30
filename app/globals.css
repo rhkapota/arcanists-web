@@ -78,8 +78,14 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* Black lives on <html>, not <body>, so the ember canvas (a body child at
+     -z-10) keeps painting even if <body> ever gains a stacking context. */
+  html {
+    @apply bg-background;
+  }
   body {
-    @apply bg-background text-foreground transition-colors duration-300;
+    @apply text-foreground transition-colors duration-300;
+    background-color: transparent;
   }
 }
 
@@ -109,50 +115,106 @@
   }
 }
 
-@keyframes typing { from { width: 0; } to { width: 100%; } }
-@keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+#arc-gate {
+  display: none;
+  background: #000;
+}
 
-.typing-animation {
-  animation: typing 0.8s steps(30, end), blink 0.5s infinite;
+html.arc-intro,
+html.arc-intro body {
   overflow: hidden;
-  white-space: nowrap;
-  border-right: 2px solid #f97316;
 }
 
-@keyframes glitch {
-  0% { clip-path: inset(40% 0 61% 0); transform: translate(0); }
-  20% { clip-path: inset(92% 0 1% 0); transform: translate(-2px, 2px); }
-  40% { clip-path: inset(43% 0 1% 0); transform: translate(-2px, -2px); }
-  60% { clip-path: inset(25% 0 58% 0); transform: translate(2px, 2px); }
-  80% { clip-path: inset(54% 0 7% 0); transform: translate(2px, -2px); }
-  100% { clip-path: inset(58% 0 43% 0); transform: translate(0); }
+html.arc-intro #arc-gate {
+  display: block;
+  animation: arc-gate-out 600ms ease-in 2900ms forwards;
 }
 
-.glitch {
-  position: relative;
-  animation: glitch 0.3s infinite;
+html.arc-intro body > main {
+  visibility: hidden;
 }
 
-.glitch::before {
-  content: attr(data-text);
-  position: absolute;
-  left: 2px;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  color: #ffffff;
-  animation: glitch 0.3s infinite;
-  clip-path: inset(0 0 0 0);
+@keyframes arc-gate-out {
+  to { opacity: 0; }
 }
 
-.glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  left: -2px;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  color: #f97316;
-  animation: glitch 0.3s infinite;
-  clip-path: inset(0 0 0 0);
+@keyframes arc-rain-out {
+  to { opacity: 0; }
 }
+
+.arc-rain {
+  animation: arc-rain-out 500ms ease-in 1300ms forwards;
+}
+
+@keyframes arc-logo-in {
+  0% { opacity: 0; transform: scale(0.85); filter: brightness(2.2) saturate(0.2); }
+  55% { opacity: 1; transform: scale(1.04); filter: brightness(1.3) saturate(1); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1) saturate(1); }
+}
+
+/* Fires once the logo has settled, so it flickers in slices like a signal
+   locking on — echoing the binary noise it emerged from. Only touches
+   clip-path, never transform, so it can't fight arc-logo-in's scale. */
+@keyframes arc-logo-glitch {
+  0% { clip-path: inset(40% 0 61% 0); }
+  20% { clip-path: inset(92% 0 1% 0); }
+  40% { clip-path: inset(43% 0 1% 0); }
+  60% { clip-path: inset(25% 0 58% 0); }
+  80% { clip-path: inset(54% 0 7% 0); }
+  100% { clip-path: inset(58% 0 43% 0); }
+}
+
+.arc-logo {
+  opacity: 0;
+  animation:
+    arc-logo-in 700ms cubic-bezier(0.2, 0.7, 0.3, 1) 1300ms forwards,
+    arc-logo-glitch 100ms steps(2, end) 1900ms 3;
+}
+
+/* Starts at scale(1) — flush with the logo's own edge — so the ring
+   radiates outward from the badge instead of expanding through it. */
+@keyframes arc-shock {
+  from { opacity: 0.75; transform: scale(1); }
+  to { opacity: 0; transform: scale(6); }
+}
+
+.arc-shock {
+  opacity: 0;
+  animation: arc-shock 900ms cubic-bezier(0.1, 0.8, 0.2, 1) 1300ms forwards;
+}
+
+@keyframes arc-welcome-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.arc-welcome {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: arc-welcome-in 500ms ease-out 2100ms forwards;
+}
+
+@keyframes arc-skip-in {
+  to { opacity: 1; }
+}
+
+.arc-skip {
+  opacity: 0;
+  animation: arc-skip-in 600ms ease-out 900ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #arc-embers {
+    display: none;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: auto 0 0 0;
+    height: 45vh;
+    z-index: -10;
+    pointer-events: none;
+    background: radial-gradient(120% 100% at 50% 120%, rgba(249, 115, 22, 0.13), transparent 70%);
+  }
+}
+

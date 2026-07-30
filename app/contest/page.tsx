@@ -3,6 +3,7 @@
 import { memo } from 'react';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
+import { BackdropFX } from '@/components/BackdropFX';
 import { 
   Trophy, 
   ChevronRight, 
@@ -13,8 +14,9 @@ import {
   Zap,
   Flag,
   Layers,
-  Sword,
-  Shield
+  Swords,
+  Shield,
+  Puzzle
 } from 'lucide-react';
 
 const CONTESTS_LIST = [
@@ -27,18 +29,18 @@ const CONTESTS_LIST = [
     result: '69 Flags Captured',
     type: 'CTF',
     format: 'Jeopardy',
-    icon: Trophy,
+    icon: Puzzle,
     color: 'text-orange-400',
-    link: 'https://picoctf.org/competitions/2026-spring.html'
+    link: 'https://learn.cylabacademy.org/events/79'
   },
   {
     year: '2026',
     month: 'Jan',
     event: 'SIBER PENTEST 2026',
-    result: '7 Vulnerabilities Found',
+    result: '7 Vulns Found',
     type: 'Pentest',
     format: 'Offensive Security',
-    icon: Sword,
+    icon: Swords,
     color: 'text-red-500',
     link: 'https://drive.google.com/file/d/1lZDjfzmUH5QfWhdj-R5yCDlIhBNvTjpt/view'
   },
@@ -47,40 +49,30 @@ const CONTESTS_LIST = [
     year: '2025',
     month: 'Dec',
     event: 'HTB: University CTF 2025 Tinsel Trouble',
-    result: '31 Flags',
+    result: '31 Flags Captured',
     format: 'Jeopardy',
-    icon: Trophy,
+    icon: Puzzle,
     color: 'text-orange-400',
     link: 'https://ctf.hackthebox.com/event/details/university-ctf-2025-tinsel-trouble-2993'
   }
 ];
 
-const OVERALL_STATS = [
-  { label: 'Competitions', value: '1', icon: <Globe size={120} /> },
-  { label: 'Challenges Solved', value: '18', icon: <Target size={120} /> },
-  { label: 'Flag Captures', value: '31', icon: <Zap size={120} /> },
-  { label: 'Data Points', value: '12.7K', icon: <Activity size={120} /> },
-];
-
 export default function ContestsPage() {
   return (
-    <main className="w-full bg-black text-white overflow-x-hidden font-mono selection:bg-orange-500/30">
+    <main className="w-full text-white overflow-x-hidden font-mono selection:bg-orange-500/30">
       <Navigation />
       
       {/* Hero Section */}
       <section className="relative min-h-[250px] md:min-h-[500px] w-full flex flex-col items-center justify-center overflow-hidden px-6 py-10 md:py-32 mt-8 md:mt-16 text-center [transform:translateZ(0)]">
-        {/* Background Grid */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:30px_30px] md:bg-[size:60px_60px] pointer-events-none" />
-        
-        {/* Glow Element */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-orange-500/10 rounded-full blur-[80px] md:blur-[120px] pointer-events-none opacity-40 will-change-[filter]" />
+        {/* Background Grid + Glow */}
+        <BackdropFX grid="hero" glow="warm" />
 
         {/* Side Icons */}
         <div className="absolute left-10 xl:left-20 top-1/2 -translate-y-1/2 hidden lg:block opacity-[0.05] pointer-events-none">
           <Trophy size={180} className="text-white" />
         </div>
         <div className="absolute right-10 xl:right-20 top-1/2 -translate-y-1/2 hidden lg:block opacity-[0.05] pointer-events-none">
-          <Shield size={180} className="text-orange-500" />
+          <Flag size={180} className="text-orange-500" />
         </div>
 
         <div className="relative z-10 space-y-4 max-w-4xl mx-auto">
@@ -94,7 +86,7 @@ export default function ContestsPage() {
       </section>
 
       {/* Contest List Section */}
-      <section className="relative w-full py-16 md:py-24 px-6 md:px-12 bg-black border-t border-neutral-900">
+      <section className="relative w-full py-16 md:py-24 px-6 md:px-12 bg-black/70 border-t border-neutral-900">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="mb-12 md:mb-20 space-y-3 md:space-y-4 text-left">
             <h2 className="text-3xl md:text-6xl font-black uppercase tracking-tighter">Contests</h2>
@@ -116,7 +108,7 @@ export default function ContestsPage() {
                   
                   {/* LEFT: Basic Info */}
                   <div className="flex gap-4 md:gap-6 items-start">
-                    <div className={`flex-shrink-0 p-3 bg-neutral-900 border border-neutral-800 rounded-xl group-hover:border-orange-500/30 transition-colors ${contest.color}`}>
+                    <div className={`flex-shrink-0 p-3 bg-neutral-900 rounded-xl transition-colors ${contest.color}`}>
                       <IconComponent size={24} />
                     </div>
 
