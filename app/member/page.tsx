@@ -24,6 +24,7 @@ import {
   Linkedin,
   Twitter,
   Instagram,
+  Network,
   type LucideProps,
 } from 'lucide-react';
 
@@ -32,7 +33,7 @@ const MEMBERS = [
   {
     id: 1,
     nickname: 'K4lameety',
-    role: 'We use dollar',
+    role: '',
     status: 'active',
     specializations: ['Web', 'Forensics'],
     joinedYear: '2025',
@@ -60,7 +61,7 @@ const MEMBERS = [
     role: 'Waiting for ret2isekai payload',
     status: 'active',
     specializations: ['Reverse', 'Pwn'],
-    joinedYear: '2023',
+    joinedYear: '2024',
     avatarUrl: '/avatar/Leosycthe.png',
     socials: [
       { icon: <Github size={16} />, url: 'https://github.com/leosycthe' },
@@ -127,9 +128,20 @@ const MEMBERS = [
   role: 'Join CySec first, being skilled is optional',
   status: 'active',
   specializations: ['Web', 'Crypto'],
-  joinedYear: '2024',
+  joinedYear: '2025',
   avatarUrl: '/avatar/Neferpit0u.png',
   socials: []
+},
+{ id: 10,
+  nickname: 'Naomii',
+  role: '',
+  status: 'active',
+  specializations: ['Network', 'Blockchain'],
+  joinedYear: '2025',
+  avatarUrl: '/avatar/Naomii.png',
+  socials: [
+    { icon: <Github size={16} />, url: 'https://github.com/kakonoomoidee' },
+  ]
 }
 ];
 
@@ -143,6 +155,7 @@ const SPECS_CONFIG: Record<string, { style: string; icon: ReactElement<LucidePro
   'Crypto': { style: 'bg-purple-600 border-purple-400 text-white', icon: <Hash size={14} /> },
   'Reverse': { style: 'bg-emerald-600 border-emerald-400 text-white', icon: <Cpu size={14} /> },
   'Forensics': { style: 'bg-cyan-600 border-cyan-400 text-white', icon: <FileSearch size={14} /> },
+  'Network': { style: 'bg-green-600 border-green-400 text-white', icon: <Network size={14} /> },
   'Blockchain': { style: 'bg-amber-500 border-amber-300 text-black', icon: <LinkIcon size={14} /> },
   'Mobile': { style: 'bg-pink-600 border-pink-400 text-white', icon: <Smartphone size={14} /> },
   'Cloud': { style: 'bg-sky-500 border-sky-300 text-white', icon: <Cloud size={14} /> },
