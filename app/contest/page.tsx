@@ -20,14 +20,31 @@ import {
 } from 'lucide-react';
 
 const CONTESTS_LIST = [
-
-
-    {
+  {
+    year: '2025',
+    month: 'Dec 19 – Dec 22',
+    event: 'University CTF 2025',
+    result: '31 Flags Captured',
+    format: 'Jeopardy',
+    icon: Puzzle,
+    color: 'text-orange-400',
+    link: 'https://ctf.hackthebox.com/event/details/university-ctf-2025-tinsel-trouble-2993'
+  },
+  {
     year: '2026',
-    month: 'Mar',
+    month: 'Jan 23',
+    event: 'SIBER PENTEST 2026',
+    result: '7 Vulns Found',
+    format: 'Offensive Security',
+    icon: Swords,
+    color: 'text-red-500',
+    link: 'https://drive.google.com/file/d/1lZDjfzmUH5QfWhdj-R5yCDlIhBNvTjpt/view'
+  },
+  {
+    year: '2026',
+    month: 'Mar 9 – Mar 20',
     event: 'picoCTF 2026',
     result: '69 Flags Captured',
-    type: 'CTF',
     format: 'Jeopardy',
     icon: Puzzle,
     color: 'text-orange-400',
@@ -35,26 +52,24 @@ const CONTESTS_LIST = [
   },
   {
     year: '2026',
-    month: 'Jan',
-    event: 'SIBER PENTEST 2026',
-    result: '7 Vulns Found',
-    type: 'Pentest',
-    format: 'Offensive Security',
-    icon: Swords,
-    color: 'text-red-500',
-    link: 'https://drive.google.com/file/d/1lZDjfzmUH5QfWhdj-R5yCDlIhBNvTjpt/view'
-  },
-
-  {
-    year: '2025',
-    month: 'Dec',
-    event: 'HTB: University CTF 2025 Tinsel Trouble',
-    result: '31 Flags Captured',
+    month: 'Nov 27',
+    event: 'RedReaper CTF',
+    result: '14 Flags Captured',
     format: 'Jeopardy',
     icon: Puzzle,
     color: 'text-orange-400',
-    link: 'https://ctf.hackthebox.com/event/details/university-ctf-2025-tinsel-trouble-2993'
-  }
+    link: 'https://ctftime.org/event/3502'
+  },
+  {
+    year: '2026',
+    month: 'Oct 29 – Nov 01',
+    event: 'Operation Cymbal: Cold Room',
+    result: '18 Flags Captured',
+    format: 'Blue Team CTF',
+    icon: Shield,
+    color: 'text-blue-400',
+    link: 'https://ctf.hackthebox.com/event/details/operation-cymbal-cold-room-3631'
+  },
 ];
 
 export default function ContestsPage() {
@@ -115,7 +130,7 @@ export default function ContestsPage() {
                     <div className="space-y-2">
                       <div className="flex items-center gap-2">
                         <span className="terminal-text text-[8px] md:text-[9px] uppercase tracking-widest text-neutral-500 bg-neutral-800/50 px-2 py-0.5 rounded">
-                          {contest.month} {contest.year}
+                          {contest.month} | {contest.year}
                         </span>
                         <span className="flex items-center gap-1 text-[8px] md:text-[9px] uppercase tracking-widest text-orange-500/70">
                           <Layers size={10} /> {contest.format}

@@ -10,7 +10,7 @@ const STATS: { label: string; value: string; icon: ReactElement<LucideProps> }[]
   { label: 'Competitions', value: '1', icon: <Trophy size={48} /> },
   { label: 'Members', value: '18', icon: <Users size={48} /> },
   { label: 'Challenges Solved', value: '18', icon: <Target size={48} /> },
-  { label: 'Active Since', value: '2025', icon: <Clock size={48} /> },
+  { label: 'Active Since', value: '2024', icon: <Clock size={48} /> },
 ];
 
 
