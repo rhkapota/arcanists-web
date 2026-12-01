@@ -80,10 +80,9 @@ export default function Home() {
                 </p>
               </div>
             </div>
-
             {/* Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6 md:pt-10 px-8 sm:px-0">
-              <a href="/contact#recruitment" className="px-8 py-3 text-center text-orange-500 rounded-lg terminal-text text-xs md:text-sm font-bold glow-border hover:bg-orange-500/10 transition-colors">
+              <a href="/contacts#recruitment" className="px-8 py-3 text-center text-orange-500 rounded-lg terminal-text text-xs md:text-sm font-bold glow-border hover:bg-orange-500/10 transition-colors">
                 Join the Circle
               </a>
               <a href="#about" onClick={scrollToAbout} className="px-8 py-3 text-center text-white rounded-lg terminal-text text-xs md:text-sm font-bold border border-white/20 hover:bg-white/5 transition-all">

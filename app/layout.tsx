@@ -21,9 +21,9 @@ sessionStorage.setItem('arc:intro','1');
 }catch(e){}})();`;
 
 export const metadata: Metadata = {
-  title: 'Arcanists | Cybersecurity and Networking Community',
+  title: 'Arcanists',
   icons: {
-    icon: '/icon.png',
+    icon: '/favicon.ico',
   },
 }
 

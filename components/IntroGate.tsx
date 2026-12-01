@@ -67,7 +67,7 @@ export function IntroGate() {
         <div ref={logoRef} className="relative h-[220px] w-[220px] md:h-[320px] md:w-[320px]">
           <div className="arc-shock absolute inset-0 rounded-full border border-orange-500/60" />
           <img
-            src="/icon.png"
+            src="/favicon.ico"
             alt=""
             className="arc-logo absolute inset-0 h-full w-full object-contain"
           />
