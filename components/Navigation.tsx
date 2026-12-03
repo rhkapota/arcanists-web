@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { ANIMATION_CONFIG, Z_INDEX } from '@/lib/constants';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '/' },
@@ -20,7 +21,7 @@ export function Navigation() {
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 20);
+          setScrolled(window.scrollY > ANIMATION_CONFIG.SCROLL_THRESHOLD_PX);
           ticking = false;
         });
         ticking = true;
@@ -35,22 +36,23 @@ export function Navigation() {
     <>
       <div
         onClick={() => setIsOpen(false)}
-        className={`fixed inset-0 z-[90] bg-black/60 backdrop-blur-xs md:hidden transition-opacity duration-300 ${
+        className={`fixed inset-0 bg-black/60 backdrop-blur-xs md:hidden transition-opacity duration-300 ${
           isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         aria-hidden="true"
+        style={{ zIndex: Z_INDEX.NAVBAR_BACKDROP }}
       />
 
       <nav 
-        className={`fixed top-0 w-full z-[100] transition-all duration-300 [transform:translateZ(0)] ${
+        className={`fixed top-0 w-full transition-all duration-300 [transform:translateZ(0)] ${
           scrolled || isOpen
             ? 'bg-black/95 backdrop-blur-md border-b border-white/10 py-1.5 md:py-3' 
             : 'bg-transparent border-b border-transparent py-2 md:py-4'
         }`}
+        style={{ zIndex: Z_INDEX.NAVBAR }}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
           
-          {/* Logo */}
           <a 
             href="/" 
             className="flex items-center gap-2 transition-all duration-300 ease-out hover:scale-105 hover:drop-shadow-[0_0_12px_rgba(249,115,22,0.4)] active:scale-95 -mb-2 md:mb-0 md:-my-1"
@@ -63,7 +65,6 @@ export function Navigation() {
             />
           </a>
 
-          {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-10">
             {NAV_ITEMS.map((item) => (
               <a
@@ -76,7 +77,6 @@ export function Navigation() {
             ))}
           </div>
 
-          {/* Mobile Toggle Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden relative w-9 h-9 flex items-center justify-center text-orange-500 rounded-lg active:bg-orange-500/10 active:scale-90 transition-all duration-200"
@@ -98,7 +98,6 @@ export function Navigation() {
           </button>
         </div>
 
-        {/* Mobile Menu */}
         <div 
           className={`absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl border-b border-white/10 md:hidden transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             isOpen 

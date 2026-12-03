@@ -56,7 +56,6 @@ export default function ContactPage() {
     <main className="w-full text-white overflow-x-hidden selection:bg-orange-500/30">
       <Navigation />
       
-      {/* Hero Section */}
       <section className="relative min-h-[450px] md:min-h-[550px] w-full flex flex-col items-center justify-center overflow-hidden px-6 py-20 md:py-32 mt-16 [transform:translateZ(0)]">
         <BackdropFX grid="hero" glow="warm" />
 
@@ -70,7 +69,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Contact Info Cards */}
       <section className="relative w-full pb-20 px-6 md:px-12 bg-black/60">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mb-12 md:mb-20">
@@ -95,7 +93,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Recruitment Section */}
       <section id="recruitment" className="relative w-full py-16 md:py-24 px-6 md:px-12 border-t border-neutral-900 bg-black/70">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 md:mb-20 space-y-3 md:space-y-4">
@@ -107,7 +104,6 @@ export default function ContactPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12">
             
-            {/* Requirements Card */}
             <div className="relative overflow-hidden bg-neutral-900/20 rounded-xl md:rounded-2xl border border-neutral-800 p-6 md:p-10 hover:border-orange-500/30 transition-all duration-500 group [transform:translateZ(0)]">
               <div className="absolute -top-10 -right-10 opacity-[0.03] group-hover:opacity-[0.1] group-hover:text-orange-500 group-hover:rotate-12 transition-all duration-700 pointer-events-none will-change-transform">
                 <Target size={240} />
@@ -137,7 +133,6 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Process Card */}
             <div className="relative overflow-hidden bg-neutral-900/40 rounded-xl md:rounded-2xl border border-neutral-800 p-6 md:p-10 group hover:border-orange-500/30 transition-all duration-500 [transform:translateZ(0)]">
                <div className="absolute -right-10 -bottom-10 opacity-[0.03] group-hover:opacity-[0.1] group-hover:text-orange-500 group-hover:-rotate-12 transition-all duration-700 pointer-events-none will-change-transform">
                 <Shield size={240} />
@@ -171,19 +166,24 @@ export default function ContactPage() {
 
       <Footer />
       {showModal && (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4">
+  <div 
+    role="dialog" 
+    aria-modal="true" 
+    aria-labelledby="modal-title"
+    className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4"
+  >
     
     <div className="relative w-full max-w-2xl bg-neutral-900 border border-neutral-800 rounded-2xl p-6 md:p-8 shadow-2xl animate-[fadeIn_0.3s_ease]">
       
-      {/* Close Button */}
       <button 
         onClick={() => setShowModal(false)}
-        className="absolute top-4 right-4 text-neutral-500 hover:text-white text-sm"
+        aria-label="Close registration modal"
+        className="absolute top-4 right-4 text-neutral-500 hover:text-white text-sm p-2"
       >
         ✕
       </button>
 
-      <h2 className="font-mono text-xl md:text-2xl font-bold text-orange-500 mb-4 uppercase">
+      <h2 id="modal-title" className="font-mono text-xl md:text-2xl font-bold text-orange-500 mb-4 uppercase">
         Arcanists Registration
       </h2>
 
@@ -207,28 +207,28 @@ export default function ContactPage() {
         <ul className="list-disc list-inside space-y-2 text-xs md:text-sm">
           <li>
             Linux Course → 
-            <a href="https://lms.idn.id/courses/belajar-linux-dari-nol" target="_blank" className="text-orange-500 hover:underline ml-1">
+            <a href="https://lms.idn.id/courses/belajar-linux-dari-nol" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:underline ml-1">
               Open
             </a>
           </li>
 
           <li>
             Python Course → 
-            <a href="https://www.codepolitan.com/course/intro/belajar-python-dasar" target="_blank" className="text-orange-500 hover:underline ml-1">
+            <a href="https://www.codepolitan.com/course/intro/belajar-python-dasar" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:underline ml-1">
               Open
             </a>
           </li>
 
           <li>
             Networking Course → 
-            <a href="https://www.netacad.com/courses/networking-basics?courseLang=en-US" target="_blank" className="text-orange-500 hover:underline ml-1">
+            <a href="https://www.netacad.com/courses/networking-basics?courseLang=en-US" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:underline ml-1">
               Open
             </a>
           </li>
 
           <li>
             TryHackMe Room → 
-            <a href="https://tryhackme.com/room/basicpentestingjt" target="_blank" className="text-orange-500 hover:underline ml-1">
+            <a href="https://tryhackme.com/room/basicpentestingjt" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:underline ml-1">
               Open
             </a>
           </li>

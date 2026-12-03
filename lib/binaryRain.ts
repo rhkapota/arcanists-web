@@ -1,3 +1,5 @@
+import { CANVAS_CONFIG } from '@/lib/constants';
+
 type RainHandle = { stop: () => void };
 
 const FONT_SIZE = 18;
@@ -39,7 +41,7 @@ export function createRain(canvas: HTMLCanvasElement): RainHandle {
       ctx.fillText(char, i * FONT_SIZE, drops[i] * FONT_SIZE);
 
 
-      drops[i] -= 0.4 + Math.random() * 0.35;
+      drops[i] -= CANVAS_CONFIG.BINARY_SPEED_MIN + Math.random() * CANVAS_CONFIG.BINARY_SPEED_RANGE;
       if (drops[i] < -2 && Math.random() > 0.975) {
         drops[i] = h / FONT_SIZE + Math.random() * 10;
       }

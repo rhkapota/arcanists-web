@@ -4,6 +4,8 @@ import { useState, useRef, useEffect, memo, cloneElement, ReactElement } from 'r
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { BackdropFX } from '@/components/BackdropFX';
+import { ANIMATION_CONFIG } from '@/lib/constants';
+import { MEMBERS, type Member, type SocialLink } from '@/lib/data/members';
 import { 
   Users, 
   ShieldCheck, 
@@ -30,114 +32,6 @@ import {
   type LucideProps,
 } from 'lucide-react';
 
-const MEMBERS = [
-  {
-    id: 1,
-    nickname: 'K4lameety',
-    slogan: '-',
-    specializations: ['Web', 'Forensics'],
-    joinedYear: '2025',
-    avatarUrl: '/image/avatar-k4lameety.png',
-    socials: [
-      { label: 'GitHub', icon: <Github size={15} />, url: 'https://github.com/rhkapota' }
-    ]
-  },
-  {
-    id: 2,
-    nickname: 'Kaiser114',
-    slogan: 'Money oriented',
-    specializations: ['Crypto', 'Osint'],
-    joinedYear: '2025',
-    avatarUrl: '/image/avatar-kaiser114.png',
-    socials: [
-      { label: 'GitHub', icon: <Github size={15} />, url: 'https://github.com/kaiser-114' },
-      { label: 'Instagram', icon: <Instagram size={15} />, url: 'https://www.instagram.com/vyudha_' },
-    ]
-  },
-  {
-    id: 3,
-    nickname: 'leosycthe',
-    slogan: 'Waiting for ret2isekai payload',
-    specializations: ['Reverse', 'Pwn'],
-    joinedYear: '2024',
-    avatarUrl: '/image/avatar-leosycthe.png',
-    socials: [
-      { label: 'GitHub', icon: <Github size={15} />, url: 'https://github.com/leosycthe' },
-      { label: 'Website', icon: <Globe size={15} />, url: 'https://leosycthe.github.io' },
-      { label: 'LinkedIn', icon: <Linkedin size={15} />, url: 'https://www.linkedin.com/in/muhammad-rayhan-widayat' }
-    ]
-  },
-  {
-    id: 4,
-    nickname: 'Baby Boy',
-    slogan: 'You are magic',
-    specializations: ['Web', 'Reverse'],
-    joinedYear: '2025',
-    avatarUrl: '/image/avatar-babyboy.png',
-    socials: [
-      { label: 'X / Twitter', icon: <Twitter size={15} />, url: 'https://x.com/wiraishero' }
-    ]
-  },
-  {
-    id: 5,
-    nickname: 'LrmIpsm',
-    slogan: 'Hanya Mahasiswa Biasa',
-    specializations: ['Misc', 'Web'],
-    joinedYear: '2025',
-    avatarUrl: '/image/avatar-lrmIpsm.png',
-    socials: []
-  },
-  {
-    id: 6,
-    nickname: 'Daniel',
-    slogan: 'Securing the Digital Future',
-    specializations: ['Misc', 'Web'],
-    joinedYear: '2025',
-    avatarUrl: '/image/avatar-default.png',
-    socials: [
-      { label: 'GitHub', icon: <Github size={15} />, url: 'https://github.com/chakerox' },
-    ]
-  },
-  {
-    id: 7,
-    nickname: 'youhav3me',
-    slogan: '"Long story short, I Survived" -Taylor Swift',
-    specializations: ['Misc'],
-    joinedYear: '2025',
-    avatarUrl: '/image/avatar-youhav3me.png',
-    socials: []
-  },
-  {
-    id: 8,
-    nickname: 'z4phkiel',
-    slogan: 'Mari kita mulai permainan kita',
-    specializations: ['Misc', 'Pwn'],
-    joinedYear: '2025',
-    avatarUrl: '/image/avatar-z4phkiel.png',
-    socials: []
-  },
-  {
-    id: 9,
-    nickname: 'Neferpit0u',
-    slogan: 'Join CySec first, being skilled is optional',
-    specializations: ['Web', 'Crypto'],
-    joinedYear: '2025',
-    avatarUrl: '/image/avatar-neferpit0u.png',
-    socials: []
-  },
-  {
-    id: 10,
-    nickname: 'Naomii',
-    slogan: '',
-    specializations: ['Network', 'Blockchain'],
-    joinedYear: '2025',
-    avatarUrl: '/image/avatar-naomii.png',
-    socials: [
-      { label: 'GitHub', icon: <Github size={15} />, url: 'https://github.com/kakonoomoidee' },
-    ]
-  }
-];
-
 const SPECS_CONFIG: Record<string, { style: string; icon: ReactElement<LucideProps> }> = {
   'Web': { style: 'bg-blue-600 border-blue-400 text-white', icon: <Globe size={13} /> },
   'Osint': { style: 'bg-orange-600 border-orange-400 text-white', icon: <Eye size={13} /> },
@@ -152,6 +46,17 @@ const SPECS_CONFIG: Record<string, { style: string; icon: ReactElement<LucidePro
   'Hardware': { style: 'bg-slate-700 border-slate-500 text-white', icon: <Hardware size={13} /> },
   'AI': { style: 'bg-indigo-600 border-indigo-400 text-white', icon: <Bot size={13} /> },
   'Misc': { style: 'bg-neutral-600 border-neutral-400 text-white', icon: <Circle size={9} fill="currentColor" /> },
+};
+
+const getSocialIcon = (platform: string) => {
+  switch (platform) {
+    case 'github': return <Github size={15} />;
+    case 'linkedin': return <Linkedin size={15} />;
+    case 'instagram': return <Instagram size={15} />;
+    case 'twitter': return <Twitter size={15} />;
+    case 'website': return <Globe size={15} />;
+    default: return <Globe size={15} />;
+  }
 };
 
 const SORTED_MEMBERS = [...MEMBERS].sort((a, b) => {
@@ -198,7 +103,7 @@ export default function TeamPage() {
       requestAnimationFrame(() => {
         setIsSwitching(false);
       });
-    }, 130);
+    }, ANIMATION_CONFIG.VIEW_SWITCH_MS);
   };
 
   const isGrid = viewMode === 'grid';
@@ -207,7 +112,6 @@ export default function TeamPage() {
     <main className="w-full text-white overflow-x-hidden font-mono selection:bg-orange-500/30">
       <Navigation />
       
-      {/* Header Section */}
       <section className="relative min-h-[260px] md:min-h-[460px] w-full flex flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-12 md:pt-32 md:pb-20 text-center">
         <BackdropFX grid="hero" glow="warm" />
 
@@ -228,11 +132,9 @@ export default function TeamPage() {
         </div>
       </section>
 
-      {/* Members Section */}
       <section className="relative w-full py-16 md:py-20 px-4 sm:px-6 md:px-12 bg-black/70 border-t border-white/10">
         <div className="max-w-7xl mx-auto relative z-10">
           
-          {/* Section Title + View Toggle */}
           <div className="flex items-end justify-between gap-4 mb-10 md:mb-16">
             <div className="space-y-3 text-left">
               <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter">
@@ -241,7 +143,6 @@ export default function TeamPage() {
               <div className="h-[3px] w-20 bg-orange-500 shadow-[0_0_15px_rgba(249,115,22,0.6)]" />
             </div>
 
-            {/* Grid / List Toggle */}
             <div className="inline-flex items-center p-1 rounded-xl bg-neutral-900/80 border border-white/10 shrink-0">
               <button
                 type="button"
@@ -272,7 +173,6 @@ export default function TeamPage() {
             </div>
           </div>
 
-          {/* Unified Members Container */}
           <div
             className={`transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] ${
               isSwitching
@@ -299,7 +199,6 @@ export default function TeamPage() {
                       : 'p-4 sm:px-6 sm:py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 lg:gap-5'
                   }`}
                 >
-                  {/* Watermark Icon */}
                   {specConfig && (
                     <div
                       className={`absolute opacity-[0.03] group-hover:opacity-[0.1] group-hover:text-orange-500 transition-all duration-500 pointer-events-none group-hover:rotate-12 group-hover:scale-110 ${
@@ -310,7 +209,6 @@ export default function TeamPage() {
                     </div>
                   )}
 
-                  {/* Primary: Avatar + Identity */}
                   <div
                     className={`relative z-10 flex min-w-0 ${
                       isGrid
@@ -366,7 +264,6 @@ export default function TeamPage() {
                     </div>
                   </div>
 
-                  {/* Secondary: Badges + Social Links */}
                   <div
                     className={`relative z-10 flex flex-wrap items-center justify-between gap-2.5 shrink-0 ${
                       isGrid
@@ -391,7 +288,7 @@ export default function TeamPage() {
                             aria-label={`${member.nickname} ${social.label}`}
                             className="p-1.5 sm:p-2 bg-neutral-900/90 border border-white/10 text-neutral-400 hover:text-orange-500 hover:border-orange-500/50 hover:bg-orange-500/10 rounded-lg sm:rounded-xl transition-colors duration-200 active:scale-90"
                           >
-                            {social.icon}
+                            {getSocialIcon(social.platform)}
                           </a>
                         ))}
                       </div>

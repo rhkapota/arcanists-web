@@ -3,9 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { createBurst } from '@/lib/embers';
 import { createRain } from '@/lib/binaryRain';
-
-const TOTAL_MS = 3500;
-const LOGO_AT_MS = 1300;
+import { ANIMATION_CONFIG, Z_INDEX } from '@/lib/constants';
 
 export function IntroGate() {
   const rainRef = useRef<HTMLCanvasElement>(null);
@@ -30,7 +28,7 @@ export function IntroGate() {
           center: { x: logoRect.left + logoRect.width / 2, y: logoRect.top + logoRect.height / 2 },
         });
       }
-    }, LOGO_AT_MS);
+    }, ANIMATION_CONFIG.INTRO_LOGO_DELAY_MS);
 
     const finish = () => {
       if (finished) return;
@@ -43,7 +41,7 @@ export function IntroGate() {
       window.dispatchEvent(new CustomEvent('arc:surge'));
     };
 
-    const endTimer = window.setTimeout(finish, TOTAL_MS);
+    const endTimer = window.setTimeout(finish, ANIMATION_CONFIG.INTRO_DURATION_MS);
 
     window.addEventListener('keydown', finish);
     window.addEventListener('pointerdown', finish);
@@ -59,7 +57,7 @@ export function IntroGate() {
   }, []);
 
   return (
-    <div id="arc-gate" aria-hidden="true" className="fixed inset-0 z-[200] overflow-hidden">
+    <div id="arc-gate" aria-hidden="true" className="fixed inset-0 overflow-hidden" style={{ zIndex: Z_INDEX.INTRO_GATE }}>
       <canvas ref={rainRef} className="arc-rain absolute inset-0 h-full w-full" />
       <canvas ref={burstRef} className="absolute inset-0 h-full w-full pointer-events-none" />
 

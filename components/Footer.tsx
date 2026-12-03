@@ -30,18 +30,16 @@ const SOCIAL_LINKS = [
 export function Footer() {
   return (
     <footer className="relative w-full bg-black/90 border-t border-white/10 pt-14 pb-10 md:pt-20 md:pb-12 px-6 md:px-12 overflow-hidden font-mono [transform:translateZ(0)]">
-      {/* Background Grid */}
       <BackdropFX grid="footer" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         
-        {/* Main Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 pb-12 md:pb-16">
           
           <div className="md:col-span-6 space-y-4 flex flex-col items-start">
             <a href="/" className="inline-block group active:scale-95 transition-transform">
               <img 
-                src="/banner-text.png" 
+                src="/image/banner-text.png" 
                 alt="Arcanists" 
                 loading="lazy"
                 className="w-44 md:w-52 h-auto transition-transform duration-300 group-hover:scale-105"
@@ -53,10 +51,8 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Navigation & Connect */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:col-span-6">
             
-            {/* Navigation */}
             <div className="hidden md:block space-y-4">
               <h4 className="terminal-text text-[11px] md:text-xs uppercase tracking-[0.25em] text-white font-bold">
                 Navigation
@@ -83,7 +79,6 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Connect */}
             <div className="space-y-4">
               <h4 className="terminal-text text-[11px] md:text-xs uppercase tracking-[0.25em] text-white font-bold">
                 Connect
@@ -110,9 +105,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] md:text-xs text-neutral-500">
-          <span>&copy; 2026 Arcanists. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Arcanists. All rights reserved.</span>
           <span className="terminal-text text-[10px] md:text-[11px] uppercase tracking-widest text-neutral-600">
             Built by Arcanists Team
           </span>

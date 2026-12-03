@@ -1,3 +1,4 @@
+import { CANVAS_CONFIG } from '@/lib/constants';
 
 export type Ember = {
   x: number;
@@ -82,7 +83,7 @@ export function buildSprites(): HTMLCanvasElement[] {
 }
 
 export function emberCount(w: number, h: number) {
-  return Math.round(Math.min(110, Math.max(24, (w * h) / 22000)));
+  return Math.round(Math.min(110, Math.max(24, (w * h) / CANVAS_CONFIG.EMBER_DENSITY_DIVISOR)));
 }
 
 export function makeEmber(): Ember {
@@ -126,13 +127,11 @@ export function stepEmber(
   rise = 1
 ) {
   p.life += dt;
-  p.vy = Math.max(p.vy - 3 * dt, -70); // buoyant acceleration, capped
-  // The sinusoidal sway is what sells convection; without it embers read as
-  // rain running backwards.
+  p.vy = Math.max(p.vy - CANVAS_CONFIG.GRAVITY * dt, CANVAS_CONFIG.MAX_VELOCITY);
   p.x += (p.vx + Math.sin(t * p.swayHz + p.seed) * p.swayAmp) * dt;
   p.y += p.vy * rise * dt;
 
-  if (p.life >= p.ttl || p.y < -20 || p.x < -60 || p.x > w + 60) {
+  if (p.life >= p.ttl || p.y < -20 || p.x < -CANVAS_CONFIG.OFFSCREEN_MARGIN || p.x > w + CANVAS_CONFIG.OFFSCREEN_MARGIN) {
     spawnEmber(p, w, h, hearth);
   }
 }
@@ -189,8 +188,6 @@ export function createBurst(
     const angle = Math.random() * Math.PI * 2;
     const speed = rand(120, 420);
     const p = makeEmber();
-    // Spawn on a ring at startRadius, not the center point, so the burst
-    // reads as radiating from just outside the logo instead of through it.
     p.x = cx + Math.cos(angle) * startRadius;
     p.y = cy + Math.sin(angle) * startRadius;
     p.vx = Math.cos(angle) * speed;
@@ -217,7 +214,7 @@ export function createBurst(
     for (const p of parts) {
       p.life += dt;
       p.vx *= drag;
-      p.vy = p.vy * drag - 40 * dt; // sparks turn buoyant as they slow
+      p.vy = p.vy * drag - 40 * dt;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       const k = p.life / p.ttl;

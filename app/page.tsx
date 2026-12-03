@@ -5,14 +5,11 @@ import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { BackdropFX } from '@/components/BackdropFX';
 import { ArrowRight, Trophy, Users, Target, Clock, Shield, type LucideProps } from 'lucide-react';
+import { ANIMATION_CONFIG } from '@/lib/constants';
 
 const STATS: { label: string; value: string; icon: ReactElement<LucideProps> }[] = [
-  { label: 'Competitions', value: '1', icon: <Trophy size={48} /> },
-  { label: 'Members', value: '18', icon: <Users size={48} /> },
-  { label: 'Challenges Solved', value: '18', icon: <Target size={48} /> },
-  { label: 'Active Since', value: '2024', icon: <Clock size={48} /> },
+  { label: 'Active Since', value: '2024', icon: <Clock size={48} /> }
 ];
-
 
 const CORE_VALUES = [
   { n: "01", t: "MASTERY", d: "We pursue depth over surface continuously refining our skills to understand, exploit, and secure complex systems." },
@@ -30,7 +27,7 @@ const TypingLogo = memo(({ text }: { text: string }) => {
         setDisplayText(text.slice(0, index));
         index++;
       } else { clearInterval(interval); }
-    }, 100);
+    }, ANIMATION_CONFIG.TYPING_SPEED_MS);
     return () => clearInterval(interval);
   }, [text]);
 
@@ -56,20 +53,14 @@ export default function Home() {
       <Navigation />
       
       <div className="relative">
-        {/* Hero Section */}
         <section className="relative min-h-screen w-full flex flex-col items-center justify-start pt-32 md:pt-0 md:justify-center overflow-hidden px-6 [transform:translateZ(0)]">
           
-          {/* Background Grids*/}
           <BackdropFX grid="hero" glow="hot" />
 
           <div className="relative z-10 text-center space-y-6 md:space-y-8 max-w-5xl w-full">
-
-            {/* Title */}
             <div className="py-2">
               <TypingLogo text="ARCANISTS" />
             </div>
-
-            {/* Description */}
             <div className="space-y-4 md:space-y-6">
               <p className="text-sm md:text-2xl text-orange-500 font-bold tracking-[0.1em] md:tracking-[0.3em] uppercase">
                 Cybersecurity & Networking
@@ -80,7 +71,6 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            {/* Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6 md:pt-10 px-8 sm:px-0">
               <a href="/contacts#recruitment" className="px-8 py-3 text-center text-orange-500 rounded-lg terminal-text text-xs md:text-sm font-bold glow-border hover:bg-orange-500/10 transition-colors">
                 Join the Circle
@@ -91,7 +81,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Scroll Indicator */}
           <button onClick={scrollToAbout} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center group cursor-pointer animate-bounce [will-change:transform]">
             <div className="text-neutral-500 group-hover:text-orange-500 terminal-text text-[10px] uppercase tracking-widest transition-colors">
               scroll to explore
@@ -102,7 +91,6 @@ export default function Home() {
           </button>
         </section>
 
-        {/* About Section */}
         <section id="about" className="scroll-mt-20 relative w-full py-16 md:py-24 px-6 md:px-12 bg-black/70 z-10 [transform:translateZ(0)]">
           <div className="max-w-6xl mx-auto relative z-10">
             <div className="mb-12 md:mb-20 space-y-3 md:space-y-4">
@@ -140,7 +128,6 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Core Values Card */}
               <div className="glass rounded-xl p-6 md:p-10 border border-neutral-800 bg-neutral-900/10 relative overflow-hidden group hover:border-orange-500/40 transition-colors">
                 <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
                   <Shield size={96} className="text-white" />
@@ -159,8 +146,6 @@ export default function Home() {
                 </ul>
               </div>
             </div>
-
-                {/* Stats */}
                 <div className="flex justify-center">
                   {STATS
                     .filter((stat) => stat.label === 'Active Since')

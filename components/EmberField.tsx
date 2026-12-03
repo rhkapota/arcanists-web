@@ -12,6 +12,7 @@ import {
   stepEmber,
   type Ember,
 } from '@/lib/embers';
+import { Z_INDEX } from '@/lib/constants';
 
 
 const BASE_ALPHA = 0.8;
@@ -44,6 +45,20 @@ export function EmberField() {
     let surgeUntil = 0;
     const parts: Ember[] = [];
 
+    let io: IntersectionObserver | null = null;
+    const setupIntersectionObserver = () => {
+      io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        });
+      }, { rootMargin: '100px' });
+      io.observe(canvas);
+    };
+
     const resize = () => {
       w = window.innerWidth;
       h = window.innerHeight;
@@ -64,7 +79,7 @@ export function EmberField() {
       while (parts.length < target) {
         const p = makeEmber();
         spawnEmber(p, w, h, 0.4);
-        p.life = Math.random() * p.ttl; // stagger, so the field starts mid-burn
+        p.life = Math.random() * p.ttl;
         parts.push(p);
       }
       parts.length = target;
@@ -73,10 +88,9 @@ export function EmberField() {
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
 
-      const dt = Math.min((now - last) / 1000, 1 / 30); // clamp tab-stall spikes
+      const dt = Math.min((now - last) / 1000, 1 / 30);
       last = now;
 
-      // Fully occluded while the intro gate is up — skip the work entirely.
       if (document.documentElement.classList.contains('arc-intro')) return;
 
       const t = now / 1000;
@@ -91,7 +105,7 @@ export function EmberField() {
       const rise = 1 + surge * 0.6;
 
       ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = 'lighter'; // additive is correct for light on black
+      ctx.globalCompositeOperation = 'lighter';
 
       for (let i = 0; i < active; i++) {
         const p = parts[i];
@@ -119,8 +133,6 @@ export function EmberField() {
       if (document.hidden) {
         stopLoop();
       } else if (!reduceMq.matches) {
-        // Resetting `last` is essential — otherwise the first frame back
-        // carries the whole hidden duration as one delta.
         last = performance.now();
         if (!running) {
           running = true;
@@ -133,9 +145,6 @@ export function EmberField() {
     let lastW = 0;
     let lastH = 0;
     const onResize = () => {
-      // Mobile Safari and Chrome Android fire resize continuously as the URL
-      // bar collapses; without this guard the canvas reallocates dozens of
-      // times per scroll gesture.
       if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 40) return;
       lastW = window.innerWidth;
       lastH = window.innerHeight;
@@ -154,7 +163,7 @@ export function EmberField() {
 
     lastW = window.innerWidth;
     lastH = window.innerHeight;
-    startLoop();
+    setupIntersectionObserver();
 
     window.addEventListener('resize', onResize);
     window.addEventListener('arc:surge', onSurge);
@@ -163,6 +172,7 @@ export function EmberField() {
 
     return () => {
       stopLoop();
+      io?.disconnect();
       window.clearTimeout(resizeTimer);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('arc:surge', onSurge);
@@ -177,7 +187,8 @@ export function EmberField() {
       id="arc-embers"
       ref={ref}
       aria-hidden="true"
-      className="fixed inset-0 -z-10 block h-full w-full pointer-events-none"
+      className="fixed inset-0 block h-full w-full pointer-events-none"
+      style={{ zIndex: Z_INDEX.CANVAS_BG }}
     />
   );
 }

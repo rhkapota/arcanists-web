@@ -36,8 +36,6 @@ export default function RootLayout({
 
     <html lang="en" suppressHydrationWarning>
       <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}>
-        {/* First thing in <body> on purpose: it executes before the browser
-            parses any content below it, so nothing ever paints ungated. */}
         <script id="arc-intro-flag" dangerouslySetInnerHTML={{ __html: ARC_INTRO_SCRIPT }} />
         <EmberField />
         <IntroGate />
