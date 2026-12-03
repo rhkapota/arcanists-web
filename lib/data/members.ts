@@ -73,13 +73,13 @@ export const MEMBERS: Member[] = [
   },
   {
     id: 6,
-    nickname: 'Daniel',
+    nickname: 'D4nielll',
     slogan: 'Securing the Digital Future',
-    specializations: ['Misc', 'Web'],
+    specializations: ['Web','Network'],
     joinedYear: '2025',
-    avatarUrl: '/image/avatar-default.png',
+    avatarUrl: '/image/d4niel.jpg',
     socials: [
-      { label: 'GitHub', platform: 'github', url: 'https://github.com/chakerox' },
+      { label: 'GitHub', platform: 'github', url: 'https://github.com/danielll4k' },
     ]
   },
   {
@@ -93,12 +93,14 @@ export const MEMBERS: Member[] = [
   },
   {
     id: 8,
-    nickname: 'z4phkiel',
-    slogan: 'Mari kita mulai permainan kita',
-    specializations: ['Misc', 'Pwn'],
+    nickname: '0x7A347068',
+    slogan: 'this is freedom.',
+    specializations: ['Pwn'],
     joinedYear: '2025',
     avatarUrl: '/image/avatar-z4phkiel.png',
-    socials: []
+    socials: [
+      { label: 'GitHub', platform: 'github', url: 'https://github.com/krm-z4phkiel' },
+    ]
   },
   {
     id: 9,
